@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrillMaster POS | Dashboard</title>
+    <link rel="stylesheet" href="./asset/cssfiles/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <span class="logo-icon">🍔</span>
+            <h1>GrillMaster <span>POS</span></h1>
+        </div>
+        <nav class="nav-links">
+
+            <a href="dashboard.html" class="nav-link active">Dashboard</a>
+            <a href="index.html" class="nav-link">POS Terminal</a>
+            <a href="products.html" class="nav-link">Manage Products</a>
+            <a href="customers.html" class="nav-link">Manage Customers</a>
+            <a href="orders.html" class="nav-link">Order History</a>
+            <button id="logout-btn" class="btn-logout">Logout</button>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <div class="section-header dashboard-header">
+            <h2>Store Performance Overview</h2>
+            <a href="index.html" class="btn-primary">+ New POS Order</a>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-info">
+                    <span class="kpi-label">Total Net Sales</span>
+                    <h3 id="kpi-revenue">$0.00</h3>
+                </div>
+                <div class="kpi-icon">💰</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-info">
+                    <span class="kpi-label">Total Orders</span>
+                    <h3 id="kpi-orders">0</h3>
+                </div>
+                <div class="kpi-icon">🧾</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-info">
+                    <span class="kpi-label">Avg. Order Value</span>
+                    <h3 id="kpi-aov">$0.00</h3>
+                </div>
+                <div class="kpi-icon">📈</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-info">
+                    <span class="kpi-label">Total Customers</span>
+                    <h3 id="kpi-customers">0</h3>
+                </div>
+                <div class="kpi-icon">👥</div>
+            </div>
+        </div>
+
+        <!-- Middle Analytics Row -->
+        <div class="dashboard-grid">
+            <!-- Category Sales Mix -->
+            <div class="dashboard-card">
+                <h3>Sales Mix by Category</h3>
+                <div class="category-bars" id="category-sales-bars">
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span>Burgers</span>
+                            <span id="cat-burgers-pct">0% ($0.00)</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="cat-burgers-bar" class="progress-fill burgers-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span>Fries</span>
+                            <span id="cat-fries-pct">0% ($0.00)</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="cat-fries-bar" class="progress-fill fries-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span>Drinks</span>
+                            <span id="cat-drinks-pct">0% ($0.00)</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="cat-drinks-bar" class="progress-fill drinks-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Selling Menu Items -->
+            <div class="dashboard-card">
+                <h3>Top Selling Items</h3>
+                <ul id="top-items-list" class="top-items-list">
+                    <li class="empty-list-msg">No sales data available yet.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Recent Orders Preview -->
+        <div class="dashboard-card recent-orders-card">
+            <div class="card-header-flex">
+                <h3>Recent Orders</h3>
+                <a href="orders.html" class="view-all-link">View All Orders →</a>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order #</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-orders-body">
+                        <!-- Populated via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="./asset/jsfiles/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrillMaster POS | Staff Login</title>
+    <link rel="stylesheet" href="./asset/cssfiles/style.css">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-header">
+            <span class="login-logo">🍔</span>
+            <h1>GrillMaster <span>POS</span></h1>
+            <p>Sign in to access the terminal</p>
+        </div>
+
+        <form id="login-form" class="login-form">
+            <div id="login-error" class="login-error hidden">
+                Invalid username or password.
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username" required autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+            </div>
+
+            <div class="login-options">
+                <label class="remember-me">
+                    <input type="checkbox" id="remember-me"> Remember me
+                </label>
+            </div>
+
+            <button type="submit" class="btn-primary btn-block">Sign In</button>
+        </form>
+
+        <div class="login-footer">
+            
+        </div>
+    </div>
+
+    <script src="./asset/jsfiles/app.js"></script>
+</body>
+</html>
